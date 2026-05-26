@@ -17,6 +17,7 @@
   --warning: #F59E0B;
   --error: #EF4444;
   --info: #3B82F6;
+  --capturePrimary: #D97706;
   --radiusMd: 16px;
   --radiusLg: 24px;
   --shadowSm: 0 1px 2px rgba(0,0,0,0.05);
@@ -62,6 +63,35 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 .btn-muted { background: var(--surfaceMuted); color: var(--textPrimary); }
 .btn-toggle { height: 36px; font-size: 13px; flex: 1; }
 .btn-toggle.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Capture mode styles */
+.capture-active #conversation-title { color: var(--capturePrimary); }
+.capture-active #capture-mode-toggle { background: var(--capturePrimary); color: #fff; border-color: var(--capturePrimary); }
+.capture-active #conversation-input { border-color: var(--capturePrimary); }
+.capture-active #conversation-input:focus { border-color: var(--capturePrimary); }
+#conversation-send-btn.capture-btn { background: var(--capturePrimary); }
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadowMd);
+  cursor: pointer;
+  z-index: 100;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.fab:active { transform: scale(0.92); opacity: 0.9; }
 
 /* Inputs */
 .input { width: 100%; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radiusMd); padding: 0 12px; font-size: 14px; color: var(--textPrimary); outline: none; }
@@ -130,9 +160,6 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 .toggle-switch::after { content: ""; position: absolute; width: 24px; height: 24px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 .toggle-switch.on { background: var(--primary); }
 .toggle-switch.on::after { transform: translateX(20px); }
-
-/* FAB */
-.fab { position: fixed; right: 16px; bottom: 72px; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); cursor: pointer; z-index: 50; }
 
 /* Menu button */
 .menu-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: none; color: var(--textPrimary); font-size: 20px; cursor: pointer; }
@@ -218,27 +245,33 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
       <div id="tab-conversation" class="page active" style="position:absolute; inset:0; display:flex; flex-direction:column;">
         <div class="header">
           <span class="right" style="width:44px;"></span>
-          <h1>新对话</h1>
+          <h1 id="conversation-title">新对话</h1>
           <div style="display:flex; align-items:center; gap:4px;">
             <button class="btn btn-muted" style="width:auto; height:32px; font-size:12px; padding:0 10px; border-radius:var(--radiusMd);" onclick="goPage('workspace')">工作台</button>
             <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
           </div>
         </div>
-        <div class="scroll" style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex:1; text-align:center;">
-          <div class="empty-icon">💬</div>
-          <div style="font-size:16px; color:var(--textSecondary); margin-bottom:16px;">暂无消息，开始对话吧</div>
-          <button class="btn btn-primary" style="width:auto; padding:0 20px;" onclick="goPage('workspace')">进入工作台记录关系</button>
+        <div class="scroll" id="conversation-empty" style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex:1; text-align:center;">
+          <div class="empty-icon" id="conversation-empty-icon">💬</div>
+          <div style="font-size:16px; color:var(--textSecondary); margin-bottom:16px;" id="conversation-empty-text">暂无消息，开始对话吧</div>
+          <button class="btn btn-primary" id="conversation-empty-btn" style="width:auto; padding:0 20px;" onclick="toggleCaptureMode(); showToast('已切换到记录模式')">开始记录关系</button>
         </div>
         <!-- 快捷操作栏 -->
-        <div class="quick-actions">
-          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('总结')">总结</button>
-          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('分析关系')">分析关系</button>
-          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('提取人物')">提取人物</button>
+        <div class="quick-actions" style="justify-content:space-between;">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('总结')">总结</button>
+            <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('分析关系')">分析关系</button>
+            <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('提取人物')">提取人物</button>
+          </div>
+          <button id="capture-mode-toggle" class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none; display:flex; align-items:center; gap:4px;" onclick="toggleCaptureMode()">
+            <span id="capture-mode-icon">📝</span>
+            <span id="capture-mode-label">记录模式</span>
+          </button>
         </div>
         <!-- 底部输入框 -->
         <div style="display:flex; gap:8px; padding:8px 12px; background:var(--surface); border-top:1px solid var(--border); align-items:flex-end;">
-          <textarea class="textarea" style="min-height:48px; flex:1;" placeholder="输入消息..."></textarea>
-          <button class="btn btn-primary" style="width:64px; height:48px;" onclick="showToast('消息已发送')">发送</button>
+          <textarea class="textarea" id="conversation-input" style="min-height:48px; flex:1;" placeholder="输入消息..."></textarea>
+          <button class="btn btn-primary" id="conversation-send-btn" style="width:auto; min-width:64px; height:48px; padding:0 14px;" onclick="showToast('消息已发送')">发送</button>
         </div>
       </div>
 
@@ -511,7 +544,6 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
         <div class="goal-title">当前目标</div>
         <div class="goal-body">记录和维护你的人际关系网络，发现潜在机会和风险。</div>
       </div>
-      <button class="btn btn-primary" style="margin-bottom:12px;" onclick="goPage('index')">进入主界面</button>
       <div class="stats-grid">
         <div class="stats-grid-item"><div class="stats-grid-num">6</div><div class="stats-grid-label">人物</div></div>
         <div class="stats-grid-item"><div class="stats-grid-num">4</div><div class="stats-grid-label">关系</div></div>
@@ -521,13 +553,6 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
       <div class="dashboard-card">
         <div class="card-title">现状总结</div>
         <div class="card-body">关系网络处于稳定增长阶段，建议关注核心关系的维护。</div>
-      </div>
-      <div class="dashboard-card">
-        <div class="card-title">快捷操作</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <button class="btn btn-muted" style="flex:1; min-width:100px; height:36px; font-size:13px;" onclick="showToast('快速记录')">快速记录</button>
-          <button class="btn btn-muted" style="flex:1; min-width:100px; height:36px; font-size:13px;" onclick="showToast('查看待审核')">查看待审核</button>
-        </div>
       </div>
       <div class="dashboard-card">
         <div class="card-title">关注人物</div>
@@ -571,23 +596,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
         <div class="card-title">冲突审核</div>
         <div class="card-body">暂无冲突需要审核</div>
       </div>
-      <div class="card">
-        <div class="card-title">快速记录</div>
-        <div class="card-body">直接告诉我这段关系里发生了什么，或你对某个人、某段关系的感觉变化。我会自动识别人物、关系、事件和记忆候选。</div>
-        <textarea class="textarea" style="margin-top:8px;" placeholder="输入内容..."></textarea>
-        <button class="btn btn-primary" style="margin-top:8px;" onclick="showToast('已提交')">提交</button>
-      </div>
-      <div class="card">
-        <div class="card-title">采集模式</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          <span class="tag">即时记录</span>
-          <span class="tag">历史回填</span>
-          <span class="tag">阶段总结</span>
-          <span class="tag">长期印象</span>
-          <span class="tag">关系概述</span>
-          <span class="tag">导入资料</span>
-        </div>
-      </div>
+
       <div class="card">
         <div class="card-title">审核候选</div>
         <div class="card-body">当前有 3 条候选待审核</div>
@@ -610,6 +619,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
       </div>
       <button class="btn btn-muted" style="margin-top:8px;" onclick="goPage('pending-character-list')">查看待确认人物</button>
     </div>
+    <button class="fab" onclick="goToConversationCapture()" title="快速记录">📝</button>
   </div>
 
   <!-- Character Detail -->
@@ -1006,30 +1016,6 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     </div>
   </div>
 
-  <!-- Dialogue (Capture) -->
-  <div id="page-dialogue" class="page">
-    <div class="header">
-      <button class="back" onclick="goBack()">←</button>
-      <h1>对话采集</h1>
-      <span class="right"></span>
-    </div>
-    <div class="scroll chat-wrap" style="padding:12px; flex:1;">
-      <div class="chat-bubble assistant">你好，我是你的关系记录助手。随时告诉我关于你生活中人物、关系和互动的点滴，我会帮你整理和记录。</div>
-      <div class="chat-bubble user">最近和哪位朋友的关系发生了变化？</div>
-      <div class="chat-bubble assistant">你可以告诉我具体的情况，我会帮你分析。</div>
-    </div>
-    <div style="padding:8px 12px; background:var(--surface); border-top:1px solid var(--border);">
-      <div style="display:flex; gap:8px; margin-bottom:8px;">
-        <button class="btn btn-surface" style="height:32px; font-size:12px; flex:none;" onclick="showBottomSheet('sample-sheet')">示例问题</button>
-        <button class="btn btn-surface" style="height:32px; font-size:12px; flex:none;" onclick="showBottomSheet('candidate-sheet')">查看候选</button>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <textarea class="textarea" style="min-height:48px; flex:1;" placeholder="输入消息..."></textarea>
-        <button class="btn btn-primary" style="width:64px; height:48px;" onclick="showToast('消息已发送')">发送</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Settings -->
   <div id="page-settings" class="page">
     <div class="header">
@@ -1259,6 +1245,51 @@ function setRelationMode(mode) {
 
 function filterCharacters(q) {
   // Visual feedback only for preview
+}
+
+let isCaptureMode = false;
+
+function toggleCaptureMode() {
+  isCaptureMode = !isCaptureMode;
+  const tab = document.getElementById('tab-conversation');
+  const title = document.getElementById('conversation-title');
+  const emptyText = document.getElementById('conversation-empty-text');
+  const emptyIcon = document.getElementById('conversation-empty-icon');
+  const input = document.getElementById('conversation-input');
+  const sendBtn = document.getElementById('conversation-send-btn');
+  const modeLabel = document.getElementById('capture-mode-label');
+  const modeIcon = document.getElementById('capture-mode-icon');
+
+  if (isCaptureMode) {
+    tab.classList.add('capture-active');
+    title.textContent = '记录模式';
+    emptyText.textContent = '暂无记录，开始录入吧';
+    emptyIcon.textContent = '📝';
+    input.placeholder = '描述人物、关系、事件或观察...';
+    sendBtn.textContent = '记录并识别';
+    sendBtn.classList.add('capture-btn');
+    modeLabel.textContent = '聊天模式';
+    modeIcon.textContent = '💬';
+  } else {
+    tab.classList.remove('capture-active');
+    title.textContent = '新对话';
+    emptyText.textContent = '暂无消息，开始对话吧';
+    emptyIcon.textContent = '💬';
+    input.placeholder = '输入消息...';
+    sendBtn.textContent = '发送';
+    sendBtn.classList.remove('capture-btn');
+    modeLabel.textContent = '记录模式';
+    modeIcon.textContent = '📝';
+  }
+}
+
+function goToConversationCapture() {
+  goPage('index');
+  switchTab(0);
+  if (!isCaptureMode) {
+    toggleCaptureMode();
+  }
+  showToast('已切换到记录模式');
 }
 
 // Splash sequence
