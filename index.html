@@ -49,6 +49,11 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 .card-body { font-size: 14px; color: var(--textSecondary); line-height: 1.6; }
 .section-title { font-size: 18px; font-weight: 700; color: var(--textPrimary); margin: 16px 0 12px; }
 
+/* Summary card (inner) */
+.summary-card { background: var(--surfaceMuted); border-radius: var(--radiusMd); padding: 12px; margin-bottom: 8px; }
+.summary-heading { font-size: 12px; font-weight: 600; color: var(--textSecondary); margin-bottom: 4px; text-transform: uppercase; }
+.summary-body { font-size: 14px; color: var(--textPrimary); line-height: 1.5; }
+
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border-radius: var(--radiusMd); border: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; width: 100%; }
 .btn:active { opacity: 0.8; }
@@ -72,46 +77,44 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 /* Navigation drawer */
 .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; display: none; }
 .drawer-overlay.active { display: block; }
-.drawer { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--surface); z-index: 210; transform: translateX(-100%); transition: transform 0.25s ease; overflow-y: auto; }
+.drawer { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; background: var(--surface); z-index: 210; transform: translateX(-100%); transition: transform 0.25s; padding-top: 48px; }
 .drawer.active { transform: translateX(0); }
-.drawer-header { padding: 24px 16px 16px; background: var(--primary); color: #fff; }
-.drawer-header h2 { font-size: 20px; font-weight: 700; }
-.drawer-header p { font-size: 12px; opacity: 0.8; margin-top: 4px; }
-.drawer-section { padding: 12px 16px; font-size: 12px; font-weight: 600; color: var(--textSecondary); text-transform: uppercase; }
-.drawer-item { padding: 12px 16px; font-size: 14px; color: var(--textPrimary); cursor: pointer; border-left: 3px solid transparent; display: flex; align-items: center; gap: 10px; }
-.drawer-item:hover, .drawer-item.active { background: var(--surfaceMuted); border-left-color: var(--primary); }
-.drawer-icon { width: 20px; text-align: center; }
+.drawer-item { padding: 14px 20px; font-size: 15px; color: var(--textPrimary); border-bottom: 1px solid var(--border); cursor: pointer; }
+.drawer-item:active { background: var(--bg); }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.grid-item { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 16px; cursor: pointer; }
+
+/* List rows */
+.list-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.list-row:last-child { border-bottom: none; }
+.list-content { flex: 1; min-width: 0; }
+.list-title { font-size: 15px; font-weight: 500; color: var(--textPrimary); }
+.list-sub { font-size: 12px; color: var(--textSecondary); margin-top: 2px; }
+
+/* Avatar */
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--surfaceMuted); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; color: var(--primary); flex-shrink: 0; }
+.avatar-lg { width: 64px; height: 64px; font-size: 28px; font-weight: 700; background: rgba(49,102,107,0.1); border: 2px solid rgba(49,102,107,0.25); }
+.avatar-xl { width: 80px; height: 80px; font-size: 36px; font-weight: 700; background: rgba(49,102,107,0.1); border: 2px solid rgba(49,102,107,0.25); }
+
+/* Tags */
+.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--surfaceMuted); color: var(--textSecondary); font-size: 12px; margin: 2px; }
+
+/* Stars */
+.stars { display: flex; align-items: center; font-size: 12px; gap: 2px; }
+
+/* Chevron */
+.chevron { font-size: 18px; color: var(--textSecondary); }
 
 /* Dialog */
 .dialog-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 300; display: none; align-items: center; justify-content: center; }
 .dialog-overlay.active { display: flex; }
-.dialog { width: 80%; max-width: 320px; background: var(--surface); border-radius: var(--radiusMd); padding: 24px; text-align: center; }
-.dialog h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
-.dialog p { font-size: 14px; color: var(--textSecondary); margin-bottom: 20px; }
+.dialog { background: var(--surface); border-radius: var(--radiusMd); padding: 24px; width: 80%; max-width: 320px; }
+.dialog-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.dialog-body { font-size: 14px; color: var(--textSecondary); margin-bottom: 20px; }
 .dialog-actions { display: flex; gap: 12px; }
-.dialog-actions .btn { flex: 1; }
-
-/* Lists */
-.list-row { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; }
-.list-row:active { opacity: 0.8; }
-.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); opacity: 0.12; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 500; color: var(--primary); flex-shrink: 0; }
-.avatar-lg { width: 64px; height: 64px; font-size: 28px; }
-.avatar-xl { width: 80px; height: 80px; font-size: 36px; }
-.list-content { flex: 1; min-width: 0; }
-.list-title { font-size: 15px; font-weight: 500; color: var(--textPrimary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.list-sub { font-size: 12px; color: var(--textSecondary); margin-top: 2px; }
-.chevron { font-size: 18px; color: var(--textSecondary); }
-
-/* Grid */
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.grid-item { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 16px 8px; text-align: center; cursor: pointer; }
-.grid-item:active { opacity: 0.8; }
-
-/* Stars */
-.stars { display: flex; gap: 2px; font-size: 12px; color: var(--warning); }
-
-/* Tag */
-.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--surfaceMuted); color: var(--textPrimary); }
+.dialog-actions .btn { flex: 1; height: 40px; font-size: 14px; }
 
 /* Chat */
 .chat-bubble { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
@@ -120,7 +123,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 .chat-wrap { display: flex; flex-direction: column; }
 
 /* Toggle row */
-.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 .toggle-row:last-child { border-bottom: none; }
 .toggle-label { font-size: 15px; color: var(--textPrimary); }
 .toggle-switch { width: 48px; height: 28px; background: var(--border); border-radius: 14px; position: relative; cursor: pointer; transition: background 0.2s; }
@@ -161,8 +164,8 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 .empty-icon { font-size: 48px; margin-bottom: 12px; }
 
 /* Quick actions row */
-.quick-actions { display: flex; gap: 8px; padding: 8px 0; overflow-x: auto; }
-.quick-actions .btn { width: auto; white-space: nowrap; flex: none; }
+.quick-actions { display: flex; gap: 8px; padding: 8px 12px; overflow-x: auto; background: var(--surface); }
+.quick-actions .btn { width: auto; white-space: nowrap; flex: none; height: 34px; font-size: 13px; padding: 0 12px; background: var(--surfaceMuted); color: var(--primary); }
 
 /* Progress bar */
 .progress { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 8px; }
@@ -176,6 +179,21 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
 /* Hide scrollbar but allow scroll */
 .scroll::-webkit-scrollbar { display: none; }
 .scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Setting group */
+.setting-group { margin-bottom: 12px; }
+.setting-group-title { font-size: 12px; font-weight: 600; color: var(--textSecondary); padding: 12px 0; }
+.setting-group-body { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 0 16px; }
+
+/* Workspace dashboard */
+.dashboard-card { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 16px; margin-bottom: 12px; }
+.goal-card { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 16px; margin-bottom: 12px; }
+.goal-title { font-size: 14px; font-weight: 600; color: var(--textPrimary); margin-bottom: 4px; }
+.goal-body { font-size: 14px; color: var(--textSecondary); line-height: 1.5; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+.stats-grid-item { background: var(--surface); border-radius: var(--radiusMd); border: 1px solid var(--border); padding: 16px; text-align: center; }
+.stats-grid-num { font-size: 28px; font-weight: 700; color: var(--primary); }
+.stats-grid-label { font-size: 12px; color: var(--textSecondary); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -196,25 +214,38 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
   <!-- Index (Tabs container) -->
   <div id="page-index" class="page">
     <div style="flex:1; overflow:hidden; position:relative;">
+      <!-- Conversation Tab -->
       <div id="tab-conversation" class="page active" style="position:absolute; inset:0; display:flex; flex-direction:column;">
         <div class="header">
-          <span class="right"></span>
+          <span class="right" style="width:44px;"></span>
           <h1>新对话</h1>
-          <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <button class="btn btn-muted" style="width:auto; height:32px; font-size:12px; padding:0 10px; border-radius:var(--radiusMd);" onclick="goPage('workspace')">工作台</button>
+            <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
+          </div>
         </div>
         <div class="scroll" style="display:flex; flex-direction:column; justify-content:center; align-items:center; flex:1; text-align:center;">
           <div class="empty-icon">💬</div>
           <div style="font-size:16px; color:var(--textSecondary); margin-bottom:16px;">暂无消息，开始对话吧</div>
           <button class="btn btn-primary" style="width:auto; padding:0 20px;" onclick="goPage('workspace')">进入工作台记录关系</button>
         </div>
-      </div>
-      <div id="tab-character" class="page" style="position:absolute; inset:0; display:flex; flex-direction:column;">
-        <div class="header">
-          <span class="right"></span>
-          <h1>人物</h1>
-          <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
+        <!-- 快捷操作栏 -->
+        <div class="quick-actions">
+          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('总结')">总结</button>
+          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('分析关系')">分析关系</button>
+          <button class="btn btn-surface" style="height:34px; font-size:13px; flex:none; padding:0 12px; background:var(--surfaceMuted); color:var(--primary); border:none;" onclick="showToast('提取人物')">提取人物</button>
         </div>
+        <!-- 底部输入框 -->
+        <div style="display:flex; gap:8px; padding:8px 12px; background:var(--surface); border-top:1px solid var(--border); align-items:flex-end;">
+          <textarea class="textarea" style="min-height:48px; flex:1;" placeholder="输入消息..."></textarea>
+          <button class="btn btn-primary" style="width:64px; height:48px;" onclick="showToast('消息已发送')">发送</button>
+        </div>
+      </div>
+
+      <!-- Character Tab -->
+      <div id="tab-character" class="page" style="position:absolute; inset:0; display:flex; flex-direction:column;">
         <div class="scroll">
+          <div style="font-size:24px; font-weight:700; color:var(--textPrimary); margin-bottom:16px;">人物</div>
           <input class="input" style="margin-bottom:12px;" placeholder="搜索名称、别名或标签" oninput="filterCharacters(this.value)">
           <div style="display:flex; gap:8px; margin-bottom:12px;">
             <button id="btn-grid" class="btn btn-surface btn-toggle active" onclick="setViewMode('grid')">网格</button>
@@ -226,36 +257,68 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
               <div style="font-size:16px; font-weight:500;">张三</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">公司A · 经理</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★★★☆ <span style="margin-left:4px; color:var(--warning);">8分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">同事</span>
+                <span class="tag">重要</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">3 段关系 · 最近提及：2 天前</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
             <div class="grid-item" onclick="goPage('character-detail')">
               <div class="avatar avatar-lg" style="margin:0 auto 8px;">李</div>
               <div style="font-size:16px; font-weight:500;">李四</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">公司B · 总监</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★★☆☆ <span style="margin-left:4px; color:var(--warning);">6分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">合作伙伴</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">2 段关系 · 最近提及：5 天前</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
             <div class="grid-item" onclick="goPage('character-detail')">
               <div class="avatar avatar-lg" style="margin:0 auto 8px;">王</div>
               <div style="font-size:16px; font-weight:500;">王五</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">公司C</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★★★★ <span style="margin-left:4px; color:var(--warning);">10分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">朋友</span>
+                <span class="tag">核心</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">4 段关系 · 最近提及：刚刚</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
             <div class="grid-item" onclick="goPage('character-detail')">
               <div class="avatar avatar-lg" style="margin:0 auto 8px;">赵</div>
               <div style="font-size:16px; font-weight:500;">赵六</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">暂无职位</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★☆☆☆ <span style="margin-left:4px; color:var(--warning);">4分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">潜在</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">1 段关系 · 最近提及：暂无</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
             <div class="grid-item" onclick="goPage('character-detail')">
               <div class="avatar avatar-lg" style="margin:0 auto 8px;">陈</div>
               <div style="font-size:16px; font-weight:500;">陈七</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">公司D · 工程师</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★★☆☆ <span style="margin-left:4px; color:var(--warning);">5分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">技术</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">2 段关系 · 最近提及：1 周前</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
             <div class="grid-item" onclick="goPage('character-detail')">
               <div class="avatar avatar-lg" style="margin:0 auto 8px;">周</div>
               <div style="font-size:16px; font-weight:500;">周八</div>
               <div style="font-size:12px; color:var(--textSecondary); margin-top:2px;">公司E</div>
               <div class="stars" style="justify-content:center; margin-top:4px;">★★★★☆ <span style="margin-left:4px; color:var(--warning);">7分</span></div>
+              <div style="margin-top:6px;">
+                <span class="tag">导师</span>
+              </div>
+              <div style="font-size:12px; color:var(--textSecondary); margin-top:6px;">3 段关系 · 最近提及：3 天前</div>
+              <button class="btn btn-muted" style="margin-top:8px; height:32px; font-size:12px;">查看</button>
             </div>
           </div>
           <div id="character-list" style="display:none;">
@@ -264,7 +327,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
               <div class="list-content">
                 <div class="list-title">张三</div>
                 <div class="list-sub">公司A · 经理 · 最近提及：2 天前</div>
-                <div class="stars">★★★★☆ <span style="margin-left:4px; color:var(--warning);">8分</span></div>
+                <div class="stars" style="margin-top:2px;">★★★★☆ <span style="margin-left:4px; color:var(--warning);">8分</span></div>
               </div>
               <div class="chevron">›</div>
             </div>
@@ -273,7 +336,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
               <div class="list-content">
                 <div class="list-title">李四</div>
                 <div class="list-sub">公司B · 总监 · 最近提及：5 天前</div>
-                <div class="stars">★★★☆☆ <span style="margin-left:4px; color:var(--warning);">6分</span></div>
+                <div class="stars" style="margin-top:2px;">★★★☆☆ <span style="margin-left:4px; color:var(--warning);">6分</span></div>
               </div>
               <div class="chevron">›</div>
             </div>
@@ -282,20 +345,45 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
               <div class="list-content">
                 <div class="list-title">王五</div>
                 <div class="list-sub">公司C · 最近提及：刚刚</div>
-                <div class="stars">★★★★★ <span style="margin-left:4px; color:var(--warning);">10分</span></div>
+                <div class="stars" style="margin-top:2px;">★★★★★ <span style="margin-left:4px; color:var(--warning);">10分</span></div>
+              </div>
+              <div class="chevron">›</div>
+            </div>
+            <div class="list-row" onclick="goPage('character-detail')">
+              <div class="avatar">赵</div>
+              <div class="list-content">
+                <div class="list-title">赵六</div>
+                <div class="list-sub">暂无职位 · 最近提及：暂无</div>
+                <div class="stars" style="margin-top:2px;">★★☆☆☆ <span style="margin-left:4px; color:var(--warning);">4分</span></div>
+              </div>
+              <div class="chevron">›</div>
+            </div>
+            <div class="list-row" onclick="goPage('character-detail')">
+              <div class="avatar">陈</div>
+              <div class="list-content">
+                <div class="list-title">陈七</div>
+                <div class="list-sub">公司D · 工程师 · 最近提及：1 周前</div>
+                <div class="stars" style="margin-top:2px;">★★★☆☆ <span style="margin-left:4px; color:var(--warning);">5分</span></div>
+              </div>
+              <div class="chevron">›</div>
+            </div>
+            <div class="list-row" onclick="goPage('character-detail')">
+              <div class="avatar">周</div>
+              <div class="list-content">
+                <div class="list-title">周八</div>
+                <div class="list-sub">公司E · 最近提及：3 天前</div>
+                <div class="stars" style="margin-top:2px;">★★★★☆ <span style="margin-left:4px; color:var(--warning);">7分</span></div>
               </div>
               <div class="chevron">›</div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Analysis Tab -->
       <div id="tab-analysis" class="page" style="position:absolute; inset:0; display:flex; flex-direction:column;">
-        <div class="header">
-          <span class="right"></span>
-          <h1>分析</h1>
-          <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
-        </div>
         <div class="scroll">
+          <div style="font-size:24px; font-weight:700; color:var(--textPrimary); margin-bottom:16px;">分析</div>
           <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
             <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">人物</div></div>
             <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">关系</div></div>
@@ -337,23 +425,59 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
           </div>
           <div class="section-card">
             <div class="section-card-title" style="color:#31666B;">现状分析</div>
-            <div class="card" style="margin-bottom:8px;">
-              <div class="card-title">结论</div>
-              <div class="card-body">正在加载分析上下文...</div>
+            <div class="summary-card">
+              <div class="summary-heading">结论</div>
+              <div class="summary-body">正在加载分析上下文...</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">依据</div>
+              <div class="summary-body">暂无足够数据生成依据</div>
+            </div>
+            <div class="summary-card" style="background:rgba(239,68,68,0.04); border:1px solid var(--error); border-radius:var(--radiusMd); padding:12px;">
+              <div class="summary-heading">风险</div>
+              <div class="summary-body">暂无风险记录</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">不确定项</div>
+              <div class="summary-body">暂无不确定项</div>
             </div>
           </div>
           <div class="section-card">
             <div class="section-card-title" style="color:#4A7C59;">行动建议</div>
-            <div class="card" style="margin-bottom:8px;">
-              <div class="card-title">结论</div>
-              <div class="card-body">建议继续记录更多互动数据以获取更准确的分析结果。</div>
+            <div class="summary-card">
+              <div class="summary-heading">结论</div>
+              <div class="summary-body">建议继续记录更多互动数据以获取更准确的分析结果。</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">依据</div>
+              <div class="summary-body">数据量不足，无法形成有效依据</div>
+            </div>
+            <div class="summary-card" style="background:rgba(239,68,68,0.04); border:1px solid var(--error); border-radius:var(--radiusMd); padding:12px;">
+              <div class="summary-heading">风险</div>
+              <div class="summary-body">暂无风险记录</div>
             </div>
           </div>
           <div class="section-card">
             <div class="section-card-title" style="color:#8B6914;">场景推演</div>
-            <div class="card" style="margin-bottom:8px;">
-              <div class="card-title">结论</div>
-              <div class="card-body">正在准备场景推演...</div>
+            <div class="summary-card">
+              <div class="summary-heading">结论</div>
+              <div class="summary-body">正在准备场景推演...</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">建议尝试</div>
+              <div class="summary-body">继续积累记录以激活推演功能</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">假设条件</div>
+              <div class="summary-body">暂无假设条件</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-heading">机会窗口</div>
+              <div class="summary-body">暂无机会窗口</div>
+            </div>
+            <div class="summary-card" style="background:rgba(239,68,68,0.04); border:1px solid var(--error); border-radius:var(--radiusMd); padding:12px;">
+              <div class="summary-heading">推演风险</div>
+              <div class="summary-body">暂无推演风险</div>
             </div>
           </div>
         </div>
@@ -375,7 +499,7 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     </div>
   </div>
 
-  <!-- Workspace -->
+  <!-- Workspace Page -->
   <div id="page-workspace" class="page">
     <div class="header">
       <button class="back" onclick="goBack()">←</button>
@@ -383,12 +507,70 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
       <span class="right"></span>
     </div>
     <div class="scroll">
-      <div class="card">
-        <div class="card-title">当前目标</div>
-        <div class="card-body">先设定当前最想分析的问题</div>
-        <div class="card-body" style="margin-top:4px; font-size:12px;">先创建主角档案，再记录第一条关系笔记。</div>
+      <div class="goal-card">
+        <div class="goal-title">当前目标</div>
+        <div class="goal-body">记录和维护你的人际关系网络，发现潜在机会和风险。</div>
       </div>
-      <button class="btn btn-surface" style="margin-bottom:12px;" onclick="goPage('index')">进入主界面</button>
+      <button class="btn btn-primary" style="margin-bottom:12px;" onclick="goPage('index')">进入主界面</button>
+      <div class="stats-grid">
+        <div class="stats-grid-item"><div class="stats-grid-num">6</div><div class="stats-grid-label">人物</div></div>
+        <div class="stats-grid-item"><div class="stats-grid-num">4</div><div class="stats-grid-label">关系</div></div>
+        <div class="stats-grid-item"><div class="stats-grid-num">12</div><div class="stats-grid-label">事件</div></div>
+        <div class="stats-grid-item"><div class="stats-grid-num">3</div><div class="stats-grid-label">待审核</div></div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">现状总结</div>
+        <div class="card-body">关系网络处于稳定增长阶段，建议关注核心关系的维护。</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">快捷操作</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <button class="btn btn-muted" style="flex:1; min-width:100px; height:36px; font-size:13px;" onclick="showToast('快速记录')">快速记录</button>
+          <button class="btn btn-muted" style="flex:1; min-width:100px; height:36px; font-size:13px;" onclick="showToast('查看待审核')">查看待审核</button>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">关注人物</div>
+        <div class="list-row" style="padding:8px 0;" onclick="goPage('character-detail')">
+          <div class="avatar">王</div>
+          <div class="list-content">
+            <div class="list-title">王五</div>
+            <div class="list-sub">活跃度 92 · 核心关系</div>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="list-row" style="padding:8px 0;" onclick="goPage('character-detail')">
+          <div class="avatar">张</div>
+          <div class="list-content">
+            <div class="list-title">张三</div>
+            <div class="list-sub">活跃度 78 · 重要伙伴</div>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">时间线预览</div>
+        <div class="card-body" style="margin-top:4px;">项目启动会议 · 2024-01-15</div>
+        <div class="card-body">团队聚餐 · 2024-01-20</div>
+        <div class="card-body">季度评审 · 2024-02-01</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">推荐行动</div>
+        <div class="card-body">1. 跟进与王五的合作进展</div>
+        <div class="card-body">2. 记录与李四的最近一次沟通</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">待处理记忆</div>
+        <div class="card-body">当前有 3 条记忆待审核，建议尽快处理。</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">记忆亮点</div>
+        <div class="card-body">暂无高亮记忆</div>
+      </div>
+      <div class="dashboard-card">
+        <div class="card-title">冲突审核</div>
+        <div class="card-body">暂无冲突需要审核</div>
+      </div>
       <div class="card">
         <div class="card-title">快速记录</div>
         <div class="card-body">直接告诉我这段关系里发生了什么，或你对某个人、某段关系的感觉变化。我会自动识别人物、关系、事件和记忆候选。</div>
@@ -617,13 +799,13 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
   <div id="page-pending-character-list" class="page">
     <div class="header">
       <button class="back" onclick="goBack()">←</button>
-      <h1>待审核人物</h1>
+      <h1>待确认人物</h1>
       <span class="right"></span>
     </div>
     <div class="scroll">
       <div class="card">
         <div class="card-title">提示</div>
-        <div class="card-body">待审核人物列表功能正在开发中</div>
+        <div class="card-body">待确认人物功能正在开发中</div>
       </div>
       <button class="btn btn-muted" onclick="goBack()">返回</button>
     </div>
@@ -634,42 +816,42 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     <div class="header">
       <button class="back" onclick="goBack()">←</button>
       <h1>张三</h1>
-      <span class="right"></span>
+      <button class="menu-btn" onclick="goPage('settings')">⚙️</button>
     </div>
-    <div class="scroll chat-wrap" style="padding:12px;">
-      <div class="chat-bubble assistant">你好，我是你的关系分析助手。我可以帮你分析你和张三的关系状态。</div>
-      <div class="chat-bubble user">最近和张三合作了一个项目</div>
-      <div class="chat-bubble assistant">感谢分享。我会记录这次合作事件，并更新你们的关系动态。</div>
+    <div class="scroll chat-wrap" style="padding:12px; flex:1;">
+      <div class="chat-bubble assistant">你好，我是你的关系记录助手。随时告诉我关于你生活中人物、关系和互动的点滴，我会帮你整理和记录。</div>
+      <div class="chat-bubble user">最近和张三的关系有什么变化？</div>
+      <div class="chat-bubble assistant">你可以告诉我具体的情况，我会帮你分析。</div>
     </div>
     <div style="padding:8px 12px; background:var(--surface); border-top:1px solid var(--border);">
-      <div class="quick-actions">
-        <button class="btn btn-surface" style="height:34px; font-size:13px;" onclick="showToast('已发送：总结')">总结</button>
-        <button class="btn btn-surface" style="height:34px; font-size:13px;" onclick="showToast('已发送：分析关系')">分析关系</button>
-        <button class="btn btn-surface" style="height:34px; font-size:13px;" onclick="showToast('已发送：提取人物')">提取人物</button>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <button class="btn btn-surface" style="height:32px; font-size:12px; flex:none;" onclick="showToast('总结')">总结</button>
+        <button class="btn btn-surface" style="height:32px; font-size:12px; flex:none;" onclick="showToast('分析关系')">分析关系</button>
+        <button class="btn btn-surface" style="height:32px; font-size:12px; flex:none;" onclick="showToast('提取人物')">提取人物</button>
       </div>
-      <div style="display:flex; gap:8px; margin-top:8px;">
+      <div style="display:flex; gap:8px;">
         <textarea class="textarea" style="min-height:48px; flex:1;" placeholder="输入消息..."></textarea>
         <button class="btn btn-primary" style="width:64px; height:48px;" onclick="showToast('消息已发送')">发送</button>
       </div>
     </div>
   </div>
 
-  <!-- Relation -->
-  <div id="page-relation" class="page">
+  <!-- Relation Graph -->
+  <div id="page-relation-graph" class="page">
     <div class="header">
       <button class="back" onclick="goBack()">←</button>
-      <h1>关系</h1>
+      <h1>关系网络</h1>
       <span class="right"></span>
     </div>
     <div class="scroll">
       <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <button id="btn-graph" class="btn btn-surface btn-toggle active" onclick="setRelationMode('graph')">图谱视图</button>
-        <button id="btn-list2" class="btn btn-surface btn-toggle" onclick="setRelationMode('list')">列表视图</button>
+        <button id="btn-graph" class="btn btn-surface btn-toggle active" onclick="setRelationMode('graph')">图谱</button>
+        <button id="btn-list2" class="btn btn-surface btn-toggle" onclick="setRelationMode('list')">列表</button>
       </div>
       <div id="relation-graph">
         <div class="card">
-          <div class="card-title">图谱概览</div>
-          <div class="card-body">节点 4 | 连线 3 | 视图为一期轻量图谱</div>
+          <div class="card-title">关系概览</div>
+          <div class="card-body">共 4 段关系，3 个人物</div>
         </div>
         <div class="card">
           <div class="card-title">节点清单</div>
@@ -856,9 +1038,9 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
       <span class="right"></span>
     </div>
     <div class="scroll">
-      <div style="margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:600; color:var(--textSecondary); padding:12px 0;">用户配置</div>
-        <div class="card" style="padding:0 16px;">
+      <div class="setting-group">
+        <div class="setting-group-title">用户配置</div>
+        <div class="setting-group-body">
           <div class="toggle-row" onclick="showToast('用户名设置')">
             <span class="toggle-label">用户名</span>
             <span style="color:var(--textSecondary); font-size:14px;">未设置 ›</span>
@@ -869,9 +1051,9 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
           </div>
         </div>
       </div>
-      <div style="margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:600; color:var(--textSecondary); padding:12px 0;">数据管理</div>
-        <div class="card" style="padding:0 16px;">
+      <div class="setting-group">
+        <div class="setting-group-title">数据管理</div>
+        <div class="setting-group-body">
           <div class="toggle-row" onclick="showDialog('clear-cache-dialog')">
             <span class="toggle-label">🗑️ 清除缓存</span>
             <span style="color:var(--textSecondary); font-size:14px;">›</span>
@@ -886,9 +1068,9 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
           </div>
         </div>
       </div>
-      <div style="margin-bottom:12px;">
-        <div style="font-size:12px; font-weight:600; color:var(--textSecondary); padding:12px 0;">关于</div>
-        <div class="card" style="padding:0 16px;">
+      <div class="setting-group">
+        <div class="setting-group-title">关于</div>
+        <div class="setting-group-body">
           <div class="toggle-row">
             <span class="toggle-label">版本号</span>
             <span style="color:var(--textSecondary); font-size:14px;">v1.0.0</span>
@@ -907,83 +1089,41 @@ html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Sego
     </div>
   </div>
 
-  <!-- Floating Navigation Button -->
-  <button class="fab" onclick="toggleDrawer()" title="全部页面">☰</button>
-
-  <!-- Drawer Overlay -->
-  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
-
-  <!-- Drawer -->
-  <div id="drawer" class="drawer">
-    <div class="drawer-header">
-      <h2>RS3000</h2>
-      <p>关系智能助手 · 页面导航</p>
-    </div>
-    <div class="drawer-section">主页面</div>
-    <div class="drawer-item" onclick="goPage('splash'); toggleDrawer();"><span class="drawer-icon">🚀</span> 启动页</div>
-    <div class="drawer-item" onclick="goPage('index'); toggleDrawer();"><span class="drawer-icon">🏠</span> 首页</div>
-    <div class="drawer-section">工作区</div>
-    <div class="drawer-item" onclick="goPage('workspace'); toggleDrawer();"><span class="drawer-icon">🛠️</span> 工作台</div>
-    <div class="drawer-section">人物模块</div>
-    <div class="drawer-item" onclick="goPage('index'); switchTab(1); toggleDrawer();"><span class="drawer-icon">👤</span> 人物列表</div>
-    <div class="drawer-item" onclick="goPage('character-detail'); toggleDrawer();"><span class="drawer-icon">📋</span> 人物详情</div>
-    <div class="drawer-item" onclick="goPage('character-edit'); toggleDrawer();"><span class="drawer-icon">✏️</span> 人物编辑</div>
-    <div class="drawer-item" onclick="goPage('event-list'); toggleDrawer();"><span class="drawer-icon">📅</span> 事件列表</div>
-    <div class="drawer-item" onclick="goPage('event-detail'); toggleDrawer();"><span class="drawer-icon">📄</span> 事件详情</div>
-    <div class="drawer-item" onclick="goPage('timeline'); toggleDrawer();"><span class="drawer-icon">📈</span> 时间线</div>
-    <div class="drawer-item" onclick="goPage('pending-character-list'); toggleDrawer();"><span class="drawer-icon">⏳</span> 待确认人物</div>
-    <div class="drawer-section">对话模块</div>
-    <div class="drawer-item" onclick="goPage('index'); switchTab(0); toggleDrawer();"><span class="drawer-icon">💬</span> 对话列表</div>
-    <div class="drawer-item" onclick="goPage('conversation-detail'); toggleDrawer();"><span class="drawer-icon">🗨️</span> 对话详情</div>
-    <div class="drawer-section">关系模块</div>
-    <div class="drawer-item" onclick="goPage('relation'); toggleDrawer();"><span class="drawer-icon">🔗</span> 关系列表</div>
-    <div class="drawer-item" onclick="goPage('relation-detail'); toggleDrawer();"><span class="drawer-icon">📊</span> 关系详情</div>
-    <div class="drawer-section">分析模块</div>
-    <div class="drawer-item" onclick="goPage('index'); switchTab(2); toggleDrawer();"><span class="drawer-icon">📈</span> 分析首页</div>
-    <div class="drawer-item" onclick="goPage('change-list'); toggleDrawer();"><span class="drawer-icon">🔄</span> 变化列表</div>
-    <div class="drawer-item" onclick="goPage('change-detail'); toggleDrawer();"><span class="drawer-icon">🔍</span> 变化详情</div>
-    <div class="drawer-item" onclick="goPage('simulation-result'); toggleDrawer();"><span class="drawer-icon">🔮</span> 推演结果</div>
-    <div class="drawer-section">采集模块</div>
-    <div class="drawer-item" onclick="goPage('dialogue'); toggleDrawer();"><span class="drawer-icon">🎙️</span> 对话采集</div>
-    <div class="drawer-section">设置模块</div>
-    <div class="drawer-item" onclick="goPage('settings'); toggleDrawer();"><span class="drawer-icon">⚙️</span> 设置页</div>
-  </div>
-
   <!-- Dialogs -->
   <div id="archive-dialog" class="dialog-overlay" onclick="if(event.target===this)hideDialog('archive-dialog')">
     <div class="dialog">
-      <h3>确认归档人物？</h3>
-      <p>归档后人物将不再出现在列表中。</p>
+      <div class="dialog-title">确认归档</div>
+      <div class="dialog-body">归档后该人物将不再出现在主列表中，但数据仍然保留。是否继续？</div>
       <div class="dialog-actions">
         <button class="btn btn-muted" onclick="hideDialog('archive-dialog')">取消</button>
-        <button class="btn btn-primary" onclick="hideDialog('archive-dialog'); showToast('已归档'); goBack();">确认</button>
+        <button class="btn btn-primary" onclick="hideDialog('archive-dialog'); showToast('已归档')">确认</button>
       </div>
     </div>
   </div>
 
   <div id="clear-cache-dialog" class="dialog-overlay" onclick="if(event.target===this)hideDialog('clear-cache-dialog')">
     <div class="dialog">
-      <h3>确认清除缓存</h3>
-      <p>清除缓存将删除所有本地数据，此操作不可恢复。</p>
+      <div class="dialog-title">确认清除缓存</div>
+      <div class="dialog-body">清除缓存将删除所有本地数据，此操作不可恢复。</div>
       <div class="dialog-actions">
         <button class="btn btn-muted" onclick="hideDialog('clear-cache-dialog')">取消</button>
-        <button class="btn btn-primary" onclick="hideDialog('clear-cache-dialog'); showToast('清除完成');">确定</button>
+        <button class="btn btn-primary" onclick="hideDialog('clear-cache-dialog'); showToast('清除完成')">确定</button>
       </div>
     </div>
   </div>
 
   <div id="import-dialog" class="dialog-overlay" onclick="if(event.target===this)hideDialog('import-dialog')">
     <div class="dialog">
-      <h3>导入数据</h3>
-      <p>导入功能需要选择备份文件。当前展示的是导入流程演示，请先通过导出功能生成备份数据。</p>
+      <div class="dialog-title">导入数据</div>
+      <div class="dialog-body">导入功能需要选择备份文件。当前展示的是导入流程演示，请先通过导出功能生成备份数据。</div>
       <div class="dialog-actions">
         <button class="btn btn-muted" onclick="hideDialog('import-dialog')">取消</button>
-        <button class="btn btn-primary" onclick="hideDialog('import-dialog'); showToast('模拟导入成功');">模拟导入</button>
+        <button class="btn btn-primary" onclick="hideDialog('import-dialog'); showToast('模拟导入成功')">模拟导入</button>
       </div>
     </div>
   </div>
 
-  <!-- Bottom Sheets -->
+  <!-- Bottom sheets -->
   <div id="sample-sheet" class="bottom-sheet-overlay" onclick="if(event.target===this)hideBottomSheet('sample-sheet')">
     <div class="bottom-sheet">
       <h3 style="margin-bottom:12px;">示例问题</h3>
